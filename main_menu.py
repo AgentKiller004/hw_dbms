@@ -26,7 +26,7 @@ def main_menu():
         print("3. Student login")
         print("4. Exit ")
         
-        choice = input('Enter you choice (1-4):').strip()
+        choice = input('Enter you choice (1-4):')
         if choice == '1':
             ad_id = input('Enter Admin ID')
             ad_pass = input('Enter Admin Pass')
