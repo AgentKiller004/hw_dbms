@@ -1,96 +1,91 @@
 import csv
 
+import csv
+
 def add_user(file_name):
-    """Adds a new student or teacher to the respective CSV file."""
-    print(f"\n📥 Adding new user to {file_name}")
+    print(f"\nAdding new user")
 
-    try:
-        user_id = int(input("Enter ID (admission/employment no.): ").strip())
-    except ValueError:
-        print("❌ Invalid ID. Please enter a number.")
+    user_id = int(input("Enter ID (admission/employment no.): "))
+    
+
+    # Load existing users to check duplicate ID
+    with open(file_name, newline='') as file:
+        reader = csv.reader(file)
+        data = list(reader)
+
+    rows = data[1:]
+
+    # check if ID already exists
+    if [row  for row in rows if row and row[0]==user_id]:
+        print("That ID already exists. Cannot add duplicate.")
         return
-
     password = input("Enter password: ").strip()
     name = input("Enter full name: ").strip().title()
-
     if file_name == 'student.csv':
-        class_info = input("Enter class (format: Class-Sec like 11-A): ").strip().upper()
-        new_row = [user_id, password, name, class_info, '[]']  # empty list for completions
+        class_info = input("Enter Class-Sec (like 11-A): ").strip().upper()
+        row = [user_id, password, name, class_info, '']  # empty string for completions
 
     elif file_name == 'teacher.csv':
         classes = input("Enter classes you teach (comma-separated, e.g., 9-A,10-B): ").strip()
         subject = input("Enter subject: ").strip().title()
-        new_row = [user_id, password, classes, subject]
+        row = [user_id, password, classes, subject]
 
-    # FIX: Read all data, append the new row, and write it all back to prevent formatting errors.
-    try:
-        with open(file_name, 'r', newline='') as file:
-            reader = csv.reader(file)
-            rows = list(reader)
-    except FileNotFoundError:
-        # If the file doesn't exist, create it with a header
-        if file_name == 'student.csv':
-            rows = [['student_id', 'student_pass', 'stu_name', 'class', 'list_comp']]
-        elif file_name == 'teacher.csv':
-            rows = [['teach_id', 'teach_pass', 'teach_class', 'subject']]
-        else:
-            rows = [] # Should not happen with current logic
-
-    rows.append(new_row)
-
-    with open(file_name, 'w', newline='') as file:
+    
+    # Append the new user
+    with open(file_name, 'a', newline='') as file:
         writer = csv.writer(file)
-        writer.writerows(rows)
+        writer.writerow(row)
 
-    print(f"✅ User '{name}' with ID {user_id} added successfully.")
-
-def change_pass(file_name):
-    """Changes the password for a user in the specified file."""
-    try:
-        user_id = int(input("Enter your ID: ").strip())
-    except ValueError:
-        print("❌ Invalid ID. Please enter a number.")
-        return
-
+    print("User added successfully.")
+def change_pass(file_name,user_id=None):
+    if not user_id:
+        user_id = input("Enter your ID: ").strip()
     current_pass = input("Enter current password: ").strip()
 
-    try:
-        with open(file_name, 'r', newline='') as file:
-            reader = csv.reader(file)
-            data = list(reader)
-    except FileNotFoundError:
-        print(f"❌ {file_name} not found.")
+    with open(file_name, newline='') as file:
+        reader = csv.reader(file)
+        data = list(reader)
+
+    if not data:
+        print("File is empty or malformed.")
         return
 
     header = data[0]
     rows = data[1:]
 
-    found = False
-    for i, row in enumerate(rows):
-        if row and row[0] == str(user_id) and row[1] == current_pass:
-            new_pass = input("Enter new password: ").strip()
-            rows[i][1] = new_pass
-            found = True
-            break
+    updated = False
+    # update with list comprehension style: rebuild rows, replacing password on match
+    new_rows = []
+    for row in rows:
+        if row and row[0] == user_id and row[1] == current_pass:
+            while True:
+                new_pass = input("Enter new password: ").strip()
+                new_pass1= input("Confirm password: ").strip()
+                if new_pass==new_pass1 :
+                    row[1] = new_pass
+                    updated = True
+                    break
+                else:
+                    print('Confirmatory password does not match original password')
+        new_rows.append(row)
 
-    if found:
+    if updated:
         with open(file_name, 'w', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(header)
-            writer.writerows(rows)
-        print("✅ Password changed successfully.")
+            writer.writerows(new_rows)
+        print("Password changed successfully.")
     else:
-        print("❌ Incorrect ID or password.")
+        print("Incorrect ID or password.")
 
 def ad_menu():
-    """Displays the admin menu and handles admin actions."""
     while True:
-        print("\n===== 🛠️ ADMIN MENU =====")
-        print("1. ➕ Add Student")
-        print("2. ➕ Add Teacher")
-        print("3. 🔐 Change Student Password")
-        print("4. 🔐 Change Teacher Password")
-        print("5. 🚪 Exit")
+        print("\n===== ADMIN MENU =====")
+        print("1. Add Student")
+        print("2. Add Teacher")
+        print("3. Change Student Password")
+        print("4. Change Teacher Password")
+        print("5. Logout ")
 
         choice = input("Enter your choice (1–5): ").strip()
 
@@ -102,10 +97,10 @@ def ad_menu():
             change_pass('student.csv')
         elif choice == '4':
             change_pass('teacher.csv')
+        
         elif choice == '5':
-            print("👋 Exiting admin menu.")
+            print("Logging out  admin menu.")
             break
         else:
-            print("❌ Invalid choice. Try again.")
-        
-        input('\nPress Enter to continue...')
+            print("Invalid choice. Try again.")
+        input('Please press enter to continue')

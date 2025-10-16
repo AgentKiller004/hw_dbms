@@ -1,4 +1,3 @@
-
 import csv
 def login(file_name):
     id_= input("Enter your ID : ")
@@ -8,7 +7,8 @@ def login(file_name):
         ids=list(reader)
     lis=[row for row in ids if row[0]==id_ and row[1]==pass_]
     if len(lis)==1:
-        print(lis[0])
         return lis[0]
     else:
         print('Invalid ID or password ')
+        
+        return(1)
