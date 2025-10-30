@@ -1,0 +1,39 @@
+teach_id,teach_pass,teach_class,subject
+1001,pass$1001,"12-A,11-A",Chemistry
+1002,pass$1002,"12-A,11-B",Physics
+1003,pass$1003,"11-A,11-B",Mathematics
+1004,pass$1004,"12-D,11-C",English
+1005,pass$1005,12-A,Computer Science
+1006,pass$1006,"12-B,11-A",Physics
+1007,pass$1007,"12-B,11-B,11-A",Physical Education
+1008,pass$1008,"9-A,9-B",English
+1009,pass$1009,"9-D,10-A,10-C",English
+1010,pass$1010,"12-B,11-B",Chemistry
+1011,pass$1011,"9-C,10-B,11-A",English
+1012,pass$1012,"10-D,11-D",English
+1013,pass$1013,"11-B,12-C,12-A",English
+1014,pass$1014,12-B,English
+1015,pass$1015,"9-A,9-B,10-A",Science
+1016,pass$1016,"9-C,10-B,10-D",Science
+1017,pass$1017,"9-D,10-C",Science
+1018,pass$1018,"9-D,10-A,10-C",Social Studies 
+1019,pass$1019,"9-A,9-B",Social Studies 
+1020,pass$1020,"9-C,10-B",Social Studies 
+1021,pass$1021,10-D,Social Studies 
+1022,pass$1022,"9-D,10-A",Mathematics
+1023,pass$1023,"9-A,9-B",Mathematics
+1024,pass$1024,"9-C,10-B",Mathematics
+1025,pass$1025,"10-D,10-C",Mathematics
+1026,pass$1026,"9-A,10-B",Hindi
+1027,pass$1027,"9-B,10-A",Hindi
+1028,pass$1028,"9-C,10-D",French
+1029,pass$1029,"9-D,10-C",French
+1030,pass$1030,"11-C,12-C",Economics
+1031,pass$1031,"11-C,12-C",Statistics
+1032,pass$1032,"11-C,12-C",Buissness Studies
+1033,pass$1033,"11-C,12-C",Applied Matematics
+1034,pass$1034,"12-D,12-D",History
+1035,pass$1035,"12-D,12-D",Civics
+1036,pass$1036,"12-D,12-D",Economics
+1037,pass$1037,"12-D,12-D",Commercial Arts
+1038,pass$1038,11-Z,Chemistry

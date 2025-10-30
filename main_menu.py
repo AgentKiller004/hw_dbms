@@ -4,15 +4,13 @@ from login import *
 from ad_menu import *
 import csv
 
-
-
 import os
 
 def boot_files():
     files = {
-        'student.csv': ['student_id', 'student_pass', 'stu_name', 'class', 'list_comp'],
-        'teacher.csv': ['teach_id', 'teach_pass', 'teach_class', 'subject'],
-        'homework.csv': ['homework_topic', 'subject', 'class', 'teacher', 'due_date', 'no_of_comp']
+'student.csv': ['student_id', 'student_pass', 'stu_name', 'class', 'list_comp'],
+'teacher.csv': ['teach_id', 'teach_pass', 'teach_class', 'subject'],
+'homework.csv': ['homework_topic', 'subject', 'class', 'teacher', 'due_date', 'no_of_comp']
     }
 
     for filename, header in files.items():
@@ -43,6 +41,7 @@ def main_menu():
 """
     print(banner)
     while True:
+        print('\n\n\n-----------------Main Menu --------------------------')
         print("1. Admin login")
         print("2. Teacher login")
         print("3. Student login")
@@ -65,8 +64,9 @@ def main_menu():
                 pass
             else:
                 print('You are succesfully logged in as a teacher ')
-                teach_dat=[teach_dat[0],teach_dat[2].split(","),teach_dat[3]]
             
+                teach_dat=[teach_dat[0],teach_dat[2].split(","),teach_dat[3]]
+                print(teach_dat)
                 teach_menu(teach_dat)
         
         
@@ -77,7 +77,7 @@ def main_menu():
             else:
                 print('You are succesfully logged in as a student')
             
-            stu_data_imp = (stu_data_full[0],stu_data_full[2],stu_data_full[3],stu_data_full[4])
+            stu_data_imp=(stu_data_full[0],stu_data_full[2],stu_data_full[3],stu_data_full[4])
             flag , stu_data_imp = stu_menu(stu_data_imp)
             
             
@@ -107,7 +107,8 @@ def main_menu():
                     writer.writerows(students)
                     
         elif choice == '4':
-            print("Bye thank you for using hw manager ")
+            print('\n')
+            print("Bye thank you for using HOMEWORK HUB ")
             break
         else:
             print("Invalid choice. Try again.")

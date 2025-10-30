@@ -3,7 +3,7 @@ from datetime import datetime
 from ad_menu import change_pass
 def teach_menu(teach_data):
     while True:
-        print("\nTEACHER MENU")
+        print("\n-----------------Teacher Menu --------------------------")
         print("1. Assign Homework")
         print("2. View Assigned Homework")
         print("3. Edit Homework Due Date")
@@ -14,7 +14,7 @@ def teach_menu(teach_data):
         print("8. Change Passord")
         print("9. Logout ")
 
-        choice = input("Enter choice (1-7): ").strip()
+        choice = input("Enter choice (1-9): ").strip()
 
         if choice == '1':
             assign_homework(teach_data)
@@ -74,7 +74,8 @@ def assign_homework(teach_data):
             homeworks = list(reader)
     
         # Check for date clash
-        clash = [hw for hw in homeworks if any(hw) and hw[2] == target_class and hw[4] == due_date]
+        clash = [hw for hw in homeworks if any(hw) and hw[2] == target_class 
+                 and hw[4] == due_date]
         if len(clash) != 0:
             print("A homework already exists for this class on that date.")
         else: break
@@ -95,7 +96,7 @@ def assign_homework(teach_data):
 def view_homeworks(teach_data):
     while True:       
         teach_id,teach_classes,teac_sub=teach_data
-        print("\nView Homework Options:")
+        print("\n-------------- Teacher SubMenu- Viewing Hw ----------------")
         print("1. All homework for one of my classes (by any teacher)")
         print("2. All homework I’ve ever assigned")
         print("3. Homework I assigned to a specific class")
@@ -171,7 +172,8 @@ def view_homeworks(teach_data):
         
         
 def edit_homework_due_date(teacher_data):
-    teach_id,teach_classes,teac_sub=teacher_data  # assuming this is a comma-separated list in CSV
+    teach_id,teach_classes,teac_sub=teacher_data  
+    # assuming this is a comma-separated list in CSV
 
     # Load all homework
     with open('homework.csv', newline='') as file:
@@ -182,7 +184,8 @@ def edit_homework_due_date(teacher_data):
     data = homeworks[1:]
 
     # Filter homeworks assigned by this teacher
-    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) if any(hw) and hw[3] == teach_id]
+    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) 
+                    if any(hw) and hw[3] == teach_id]
 
     if not my_homeworks:
         print("You haven't assigned any homework yet.")
@@ -219,7 +222,9 @@ def edit_homework_due_date(teacher_data):
             homeworks = list(reader)
     
         # Check for date clash
-        clash = [hw for hw in homeworks if any(hw) and  hw[2] == my_homeworks[srno-1][3] and hw[4] == new_due]
+        clash = [hw for hw in homeworks if any(hw) and  
+                 hw[2] == my_homeworks[srno-1][3] and hw[4] == new_due]
+        
         if len(clash) != 0:
             print("A homework already exists for this class on that date.")
         else: break
@@ -235,7 +240,8 @@ def edit_homework_due_date(teacher_data):
 
 
 def delete_homework(teacher_data):
-    teach_id,teach_classes,teac_sub=teacher_data  # assuming this is a comma-separated list in CSV
+    teach_id,teach_classes,teac_sub=teacher_data  
+    # assuming this is a comma-separated list in CSV
 
     # Load all homework
     with open('homework.csv', newline='') as file:
@@ -246,7 +252,8 @@ def delete_homework(teacher_data):
     data = homeworks[1:]
 
     # Filter homeworks assigned by this teacher
-    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) if any(hw) and hw[3] == teach_id]
+    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) 
+                    if any(hw) and hw[3] == teach_id]
 
     if not my_homeworks:
         print("You haven't assigned any homework yet.")
@@ -260,7 +267,8 @@ def delete_homework(teacher_data):
     while True:
         try:
             Srno = int(input("\nEnter Serial no. of homework to delete: "))
-            valid_srnos = [row[0] for i,row in enumerate(my_homeworks,1) if i==Srno]
+            valid_srnos = [row[0] for i,row in enumerate(my_homeworks,1)
+                           if i==Srno]
             if valid_srnos:
                 srno=valid_srnos[0]
                 break
@@ -281,7 +289,7 @@ def delete_homework(teacher_data):
 def search_homework(teach_data):
     teach_id,teach_classes,teac_sub=teach_data
     while True:
-        print("\nSEARCH HOMEWORK DATABASE")
+        print("\n------------- Teacher SubMenu - Searching Hw ---------------")
         print("1. Search by Class")
         print("2. Search by Subject")
         print("3. Search by Class & Subject")
@@ -311,7 +319,8 @@ def search_homework(teach_data):
         elif choice == '3':
             target_class = input("Enter class to search for: ").strip()
             subject_filter = input("Enter subject to search for: ").strip().title()
-            results = [hw for hw in data if any(hw) and hw[2] == target_class and (hw[1] == subject_filter)]
+            results = [hw for hw in data if any(hw) and hw[2] == target_class 
+                       and (hw[1] == subject_filter)]
 
         if not results:
             print("No homework found matching your criteria.")
@@ -323,7 +332,8 @@ def search_homework(teach_data):
         input("Please press enter to continue")
 
 def view_stu_w_comp_hw(teacher_data):
-    teach_id,teach_classes,teac_sub=teacher_data  # assuming this is a comma-separated list in CSV
+    teach_id,teach_classes,teac_sub=teacher_data  
+    # assuming this is a comma-separated list in CSV
 
     # Load all homework
     with open('homework.csv', newline='') as file:
@@ -334,7 +344,8 @@ def view_stu_w_comp_hw(teacher_data):
     data = homeworks[1:]
 
     # Filter homeworks assigned by this teacher
-    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) if any(hw) and hw[3] == teach_id]
+    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) 
+                    if any(hw) and hw[3] == teach_id]
 
     if not my_homeworks:
         print("You haven't assigned any homework yet.")
@@ -366,7 +377,7 @@ def view_stu_w_comp_hw(teacher_data):
     data=students[1:]
     comp_stu=[row for row in data if str(hw[0])+',' in row[-1]]
     if not comp_stu:
-        print("No students have completed {hw[1]}")
+        print(f"No students have completed {hw[1]}")
         return
     print(f'Students who have completed {hw[1]}:')
     for i,row in enumerate(comp_stu):
@@ -374,7 +385,8 @@ def view_stu_w_comp_hw(teacher_data):
     
     
 def view_stu_w_incomp_hw(teacher_data):
-    teach_id,teach_classes,teac_sub=teacher_data  # assuming this is a comma-separated list in CSV
+    teach_id,teach_classes,teac_sub=teacher_data  
+    # assuming this is a comma-separated list in CSV
 
     # Load all homework
     with open('homework.csv', newline='') as file:
@@ -385,7 +397,8 @@ def view_stu_w_incomp_hw(teacher_data):
     data = homeworks[1:]
 
     # Filter homeworks assigned by this teacher
-    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) if any(hw) and hw[3] == teach_id]
+    my_homeworks = [[i] + hw for i, hw in enumerate(data,start=1) 
+                    if any(hw) and hw[3] == teach_id]
 
     if not my_homeworks:
         print("You haven't assigned any homework yet.")
@@ -415,7 +428,8 @@ def view_stu_w_incomp_hw(teacher_data):
     target_class=hw[3]
     
     data=students[1:]
-    comp_stu=[row for row in data if str(hw[0])+',' not in row[-1] and row[3]==target_class]
+    comp_stu=[row for row in data if str(hw[0])+',' not in row[-1] 
+              and row[3]==target_class]
     if not comp_stu:
         print(f"All students have completed {hw[1]} hw ")
         return

@@ -80,7 +80,7 @@ def change_pass(file_name,user_id=None):
 
 def ad_menu():
     while True:
-        print("\n===== ADMIN MENU =====")
+        print("\n-----------------Admin Menu --------------------------")
         print("1. Add Student")
         print("2. Add Teacher")
         print("3. Change Student Password")
