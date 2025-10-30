@@ -71,7 +71,7 @@ student_id,student_pass,stu_name,class,list_comp
 11070,pass$11070,Abhay Das,12-C,
 11071,pass$11071,Shruti Kaul,12-D,
 11072,pass$11072,Parth Gaur,12-D,
-11073,pass$11073,Diya Sen,11-A,
+11073,pass@11073,Diya Sen,11-A,
 11074,pass$11074,Tanmay Jadhav,11-A,
 11075,pass$11075,Neha Basu,11-B,
 11076,pass$11076,Sahil Kaul,11-B,
@@ -80,3 +80,4 @@ student_id,student_pass,stu_name,class,list_comp
 11079,pass$11079,Simran Khanna,11-D,
 11080,pass$11080,Lakshya Thakur,11-D,
 110081,pass$110081,Ayushi Gupta,9-C,
+10082,pass@10082,Rahul Desai,11-G,
